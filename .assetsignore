@@ -1,0 +1,5 @@
+# only the page and its audio go online
+*
+!index.html
+!audio
+!audio/**
