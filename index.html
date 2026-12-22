@@ -194,13 +194,18 @@ const detailTex=(()=>{
 
 const clock={value:0};
 function dress(m,p,o){
-  const u={dT:{value:detailTex},uStr:{value:V(...(o.str||[2,2,2]))},uBump:{value:o.bump||0},uRgh:{value:o.vary??.18},uDirt:{value:o.dirt??.12},uTurn:{value:o.turn||0},uFade:p.fade,uHeat:o.heat?p.heat:{value:0}};
+  const u={dT:{value:detailTex},uStr:{value:V(...(o.str||[2,2,2]))},uBump:{value:o.bump||0},uRgh:{value:o.vary??.18},uDirt:{value:o.dirt??.12},uTurn:{value:o.turn||0},uFade:p.fade,uHover:p.hover,uWave:p.wave,uTime:clock,uHeat:o.heat?p.heat:{value:0}};
   m.onBeforeCompile=s=>{
     Object.assign(s.uniforms,u);
-    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vOP,vON;').replace('#include <begin_vertex>','#include <begin_vertex>\nvOP=position;vON=normal;');
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vOP,vON,vWP;').replace('#include <begin_vertex>',`#include <begin_vertex>
+      vOP=position;vON=normal;vec4 wp=vec4(position,1.);
+      #ifdef USE_INSTANCING
+       wp=instanceMatrix*wp;
+      #endif
+      vWP=(modelMatrix*wp).xyz;`);
     s.fragmentShader=s.fragmentShader
      .replace('#include <common>',`#include <common>
-      varying vec3 vOP,vON;uniform mat3 normalMatrix;uniform sampler2D dT;uniform vec3 uStr;uniform float uBump,uRgh,uDirt,uTurn,uFade,uHeat;`)
+      varying vec3 vOP,vON,vWP;uniform mat3 normalMatrix;uniform sampler2D dT;uniform vec3 uStr,uWave;uniform float uBump,uRgh,uDirt,uTurn,uFade,uHover,uTime,uHeat;`)
      .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
       if(uFade<.999){float ign=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));if(ign>=uFade)discard;}
       vec3 dw=pow(abs(normalize(vON)),vec3(5.));dw/=dw.x+dw.y+dw.z;
@@ -222,7 +227,13 @@ function dress(m,p,o){
        material.anisotropyT=aT;material.anisotropyB=cross(normal,aT);
       #endif`)
      .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
-      totalEmissiveRadiance+=uHeat*vec3(1.,.16,.02)*pow(smoothstep(.55,1.9,vOP.y),2.)*.9;`);
+      totalEmissiveRadiance+=uHeat*vec3(1.,.16,.02)*pow(smoothstep(.55,1.9,vOP.y),2.)*.9;`)
+     .replace('#include <opaque_fragment>',`
+      // hover: waves of yellow light run along the part, rippling so the crests bend; they tint bright metal and light up dark metal
+      if(uHover>0.){float fr=1.-abs(dot(normal,normalize(vViewPosition)));
+       float w=pow(.5+.5*sin(6.2832*(dot(vWP,uWave)-uTime*.75)+.9*sin(vWP.y*1.7+vWP.z*1.3+uTime*1.4)),2.);
+       outgoingLight=mix(outgoingLight,outgoingLight*mix(vec3(1.,.93,.8),vec3(1.2,.97,.4),w)+mix(vec3(1.,.45,.06),vec3(1.,.72,.16),w)*(mix(.012,.19,w)+mix(.1,.8,w)*fr*fr*fr),uHover);}
+      #include <opaque_fragment>`);
   };
   return m}
 
@@ -292,7 +303,7 @@ floorMesh.rotation.x=-PI/2;floorMesh.position.y=floorY;floorMesh.receiveShadow=t
 /* ───────── Part bookkeeping ───────── */
 const parts=[],byId={};
 function part(id,name,from,view,ghosts=[],solids=[]){
-  const p={id,name,from,view,ghosts,solids,root:new THREE.Group(),movers:[],meshes:[],mats:{},flows:[],fade:{value:1},hover:{value:0},heat:{value:0},e:0,g:0,bob:0,ghost:false,rate:90};
+  const p={id,name,from,view,ghosts,solids,root:new THREE.Group(),movers:[],meshes:[],mats:{},flows:[],fade:{value:1},hover:{value:0},wave:{value:V(0,0,0)},heat:{value:0},e:0,g:0,now:0,ghost:false,rate:90};
   engine.add(p.root);parts.push(p);byId[id]=p;return p}
 const mover=(p,dir)=>{const g=new THREE.Group();p.root.add(g);p.movers.push({g,dir});return g};
 const mat=(p,n)=>p.mats[n]??=dress(new P({...LOOK[n][0]}),p,LOOK[n][1]);
@@ -607,7 +618,7 @@ const pipePts=(s,i)=>{const X=xs[i]+s*OFF,row=i>>1,col=i&1,y=.3+row*.335,z=col?2
 }
 
 /* ───────── Shells: a part's casing, which turns to glass when that part is in focus ───────── */
-const shell=p=>{const q=part(p.id+'Shell',p.name,p.from,p.view);q.of=p;q.hover=p.hover;p.ghosts.push(q.id);return q};
+const shell=p=>{const q=part(p.id+'Shell',p.name,p.from,p.view);q.of=p;q.hover=p.hover;q.wave=p.wave;p.ghosts.push(q.id);return q};
 
 /* ───────── Water pump, and the ribbed belt that also drives the alternator ───────── */
 const SX=-4.2215,BX=SX+.1525,CR={y:0,z:0,r:.65},WP={y:0,z:-1.18,r:.38},ALT={y:.2,z:1.8,r:.3},IDLE={y:.98,z:.62,r:.2};  // pulleys: height, side, radius
@@ -813,21 +824,10 @@ $('replay').onclick=()=>{voice.currentTime=0;voice.play();if(S.talk==='overview'
 $('mute').onclick=()=>{voice.muted=!voice.muted};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&S.talk)back();else if(S.talk&&e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('play').click()}else if(S.talk&&e.key.toLowerCase()==='m')$('mute').click()});
 
-/* ───────── Hover: the part under the pointer bounces ───────── */
-const UP=V(0,1,0),way=V(0,0,0);
-// b is the height of the bounce: along the part's own way out, except that a part that came off sideways or downwards bounces straight up once it is clear
-const place=(p,b)=>{for(const m of p.movers)m.g.position.copy(m.dir).multiplyScalar(p.e).addScaledVector(way.copy(m.dir).normalize().lerp(UP,m.dir.y>0?0:min(1,p.e*8)),b);
-  if(!p.movers.length)p.root.position.y=b*smooth(.6,1,S.explode)};
-// whatever is still bolted on outside the hovered part moves with it, so nothing cuts through anything
-const rides=(p,h)=>{const a=p.movers[0]?.dir,b=h.movers[0]?.dir;return !!a&&p.e<.12&&(!b||a.length()>b.length()&&a.angleTo(b)<.4)};
-
 /* ───────── Picking ───────── */
-const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let hot=null,down=null,mouse=null,beat=0;
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let hot=null,down=null,mouse=null;
 function pick(x,y){ndc.set(x/innerWidth*2-1,1-y/innerHeight*2);ray.setFromCamera(ndc,camera);
-  // aim at where the parts rest, so a bouncing part cannot slip out from under the pointer
-  const y0=engine.position.y;if(beat){engine.position.y=S.lift;for(const p of parts)place(p,0);engine.updateMatrixWorld()}
-  let best=null,d=1e9;for(const p of parts){const h=ray.intersectObjects(p.hits?[...p.meshes,...p.hits]:p.meshes,false)[0];if(h&&h.distance<d){d=h.distance;best=p.of??p}}
-  if(beat){engine.position.y=y0;for(const p of parts)place(p,p.bob)}return best}
+  let best=null,d=1e9;for(const p of parts){const h=ray.intersectObjects(p.hits?[...p.meshes,...p.hits]:p.meshes,false)[0];if(h&&h.distance<d){d=h.distance;best=p.of??p}}return best}
 function hover(p){if(hot===p)return;hot=p;$('gl').classList.toggle('hot',!!p);$('tip').style.opacity=p&&mouse?1:0;if(p)$('tip').textContent=p.name;for(const b of $('parts').children)b.classList.toggle('on',b.dataset.id===p?.id)}
 $('gl').addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];hover(null)});
 $('gl').addEventListener('pointerup',e=>{if(down&&hypot(e.clientX-down[0],e.clientY-down[1])<6&&!S.talk){const p=pick(e.clientX,e.clientY);if(p)focus(p.id)}down=null});
@@ -851,20 +851,18 @@ function frame(now){
   const f=S.focus&&byId[S.focus],t=voice.currentTime||0;
   // crank speed: idles while assembled, slow motion for the part in focus
   speed+=((f?(voice.paused&&!voice.ended?0:f.rate):80*(1-smooth(0,.25,S.explode)))-speed)*(1-Math.exp(-dt*3));deg=(deg+speed*dt)%1440;run+=speed*dt*RAD;
-  // the same height on screen at any zoom, up to what fits between the exploded parts
-  const hop=min(.35,camera.position.distanceTo(controls.target)*mix(.0065,.0095,S.explode)),rise=hop*(calm?1:abs(sin(beat*3))**1.5);let busy=!!hot;
+  if(!calm)clock.value=age;
   for(const p of parts){p.now=speed;
     const st=p.from*(1-DUR),e=S.explode<=st?0:smooth(0,1,(S.explode-st)/DUR);
     const goal=p.id==='block'?0:f?0:e;p.e+=(goal-p.e)*(1-Math.exp(-dt*(f||tween?4.5:14)));if(abs(goal-p.e)<.0004)p.e=goal;
-    if(!p.of)p.hover.value+=((hot&&(p===hot||rides(p,hot))?1:0)-p.hover.value)*(1-Math.exp(-dt*12));busy||=p.hover.value>.002;
-    place(p,p.bob=rise*p.hover.value);
+    for(const m of p.movers)m.g.position.copy(m.dir).multiplyScalar(p.e);
     const solid=!f||p===f||f.solids.includes(p.id),wantGhost=f&&f.ghosts.includes(p.id);
     if(solid){setGhost(p,false);p.fade.value=min(1,p.fade.value+dt*2.2)}else{p.fade.value=max(0,p.fade.value-dt*2.6);if(p.fade.value===0)setGhost(p,!!wantGhost)}
     p.root.visible=p.fade.value>0||p.ghost;for(const m of p.meshes)m.castShadow=!p.ghost&&p.fade.value>.5;
+    if(!p.of)p.hover.value+=((p===hot?1:0)-p.hover.value)*(1-Math.exp(-dt*12));
     p.heat.value+=((f===p&&p.id==='exhaust'?.55+.25*sin(age*5):0)-p.heat.value)*(1-Math.exp(-dt*1.2));
     if(p.root.visible)p.update?.(f===p?t:0,dt);
     p.g+=((p===f?1:0)-p.g)*(1-Math.exp(-dt*(p===f?1.6:8)));for(const w of p.flows)w.step(voice.paused&&!voice.ended&&f?0:dt,p.g)}
-  beat=busy?beat+dt:0;
   ghostA.value+=((f?f.glass??1:0)-ghostA.value)*(1-Math.exp(-dt*(f?2:9)));
   // combustion and sparks, in firing order
   let hotK=0;for(const {s,x,i,q,k} of burns){const c=cyc(s,i),pis=S.focus==='pistons',ign=S.focus==='ignition',b=pis?smooth(-2,8,c)*(1-smooth(20,95,c)):0,j=ign?(c>708||c<26?1:0)*(.55+.45*random()):0;
@@ -873,9 +871,7 @@ function frame(now){
     if(max(b,j)>hotK){hotK=max(b,j);fire.position.copy(bankPt(s,x,ign?2.05:pinY(c*RAD)+.5,ign?.12:.1));fire.color.set(ign?0x9cc4ff:0xff9540)}}
   fire.intensity=hotK*(S.focus==='ignition'?3.2:4.5);
   // the engine rises off the floor as it opens up
-  S.lift+=((f?.6:lift0(smooth(0,1,S.explode)))-S.lift)*(1-Math.exp(-dt*(f||tween?4.5:14)));
-  // the sump bounces downwards while it is bolted on, so give it that much room above the floor
-  engine.position.y=S.lift+hop*byId.sump.hover.value*(1-min(1,byId.sump.e*8));
+  engine.position.y=S.lift+=((f?.6:lift0(smooth(0,1,S.explode)))-S.lift)*(1-Math.exp(-dt*(f||tween?4.5:14)));
   key.target.position.set(0,engine.position.y+1,0);key.position.set(-9,engine.position.y+17,11);
   if(tween){tween.t+=dt*1000;const u=clamp(tween.t/tween.ms),k=u<.5?4*u*u*u:1-(-2*u+2)**3/2,{a,b}=tween;
     controls.target.lerpVectors(tween.from,tween.to,k);camera.position.setFromSphericalCoords(a.radius*(b.radius/a.radius)**k,mix(a.phi,b.phi,k),a.theta+tween.d*k).add(controls.target);if(u===1)tween=null}
@@ -887,6 +883,8 @@ function frame(now){
 for(const i of ['flywheel','filter'])byId[i].cue=N[i]?.cue;
 Object.assign(window,{__v12:{S,parts,byId,pick,focus,back,voice,camera,controls,renderer,composer,ao,N,THREE,get said(){return said}}});
 for(const p of parts)p.update?.(0,.016);
+// the hover wave runs along each part's longest side: one crest on a small part, up to about two and a half on the longest
+for(const p of parts)if(!p.of){const s=new THREE.Box3().setFromObject(p.root).getSize(V(0,0,0)),a=s.x>=s.y&&s.x>=s.z?'x':s.y>=s.z?'y':'z';p.wave.value[a]=max(1/s[a],1/3.2)}
 await renderer.compileAsync(scene,camera);
 $('load').classList.add('gone');last=performance.now();requestAnimationFrame(frame);
 </script>
