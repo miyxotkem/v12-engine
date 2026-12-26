@@ -27,6 +27,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .btn:hover{background-color:rgba(255,255,255,.12)}
 .btn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 
+#side,#dock,#back,#panel h2,#ctl,#tip,body.drag{user-select:none;-webkit-user-select:none}
 #side{position:fixed;left:clamp(16px,2.6vw,40px);top:clamp(18px,3.4vh,38px);width:220px;transition:opacity .45s,transform .45s}
 #side p{color:var(--dim);margin-top:10px;text-wrap:balance}
 #parts{margin-top:clamp(14px,3vh,30px);display:flex;flex-direction:column}
@@ -114,7 +115,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radiu
 
 <script type="application/json" id="narration">{"overview":{"text":"Twelve cylinders, set in two banks of six, sixty degrees apart. In a V12, the moving parts balance one another so well that it runs with almost no vibration. A cylinder fires every sixty degrees of crankshaft rotation, so each push overlaps the next. Let's take it apart, and see how it breathes, burns, and turns.","d":22.83,"t":[[0.06,0.36],[0.44,1.06],[1.4,1.6],[1.64,1.8],[1.86,2.0],[2.08,2.32],[2.38,2.46],[2.6,2.94],[3.28,3.6],[3.66,4.02],[4.08,4.5],[5.1,5.16],[5.22,5.28],[5.34,6.02],[6.24,6.3],[6.38,6.64],[6.74,7.0],[7.1,7.46],[7.52,7.62],[7.66,7.96],[8.22,8.42],[8.54,8.84],[9.0,9.08],[9.12,9.2],[9.26,9.5],[9.54,9.7],[9.78,10.16],[10.34,10.5],[10.62,11.24],[11.72,11.8],[11.88,12.24],[12.36,12.76],[12.82,13.0],[13.16,13.48],[13.52,13.94],[13.98,14.08],[14.14,14.68],[14.72,15.26],[15.6,15.78],[15.84,16.1],[16.16,16.48],[16.66,17.16],[17.22,17.3],[17.36,17.74],[18.26,18.46],[18.5,18.64],[18.68,18.74],[18.78,19.16],[19.34,19.44],[19.52,19.68],[19.72,19.82],[19.86,20.0],[20.06,20.54],[20.84,21.36],[21.52,21.64],[21.76,22.3]],"cue":18.26},"block":{"text":"Everything starts with the block, a single aluminum casting that holds two rows of six bores. Hardened liners guide the pistons. Between them, hidden passages carry coolant around every cylinder, and oil to every bearing. The block has to stay perfectly rigid, while combustion tries to push it apart hundreds of times a second.","d":22.36,"t":[[0.14,0.52],[0.72,1.02],[1.08,1.22],[1.26,1.34],[1.44,1.84],[2.3,2.4],[2.5,2.86],[2.92,3.38],[3.48,3.98],[4.04,4.16],[4.2,4.56],[4.64,4.82],[4.92,5.26],[5.32,5.46],[5.54,5.76],[5.88,6.32],[6.84,7.18],[7.26,7.68],[7.82,8.04],[8.06,8.18],[8.22,8.78],[9.22,9.58],[9.64,9.8],[10.1,10.34],[10.44,10.94],[11.04,11.26],[11.4,11.8],[11.9,12.16],[12.36,12.6],[12.7,13.14],[13.42,13.54],[13.72,14.04],[14.1,14.24],[14.3,14.54],[14.64,15.06],[15.54,15.64],[15.68,15.94],[15.98,16.14],[16.2,16.28],[16.38,16.54],[16.76,17.32],[17.42,17.8],[18.08,18.22],[18.26,18.88],[18.96,19.18],[19.22,19.36],[19.4,19.58],[19.62,19.68],[19.72,20.08],[20.32,20.74],[20.78,20.86],[20.92,21.18],[21.22,21.3],[21.38,21.82]]},"crank":{"text":"The crankshaft turns straight-line force into rotation. Six offset crankpins sit 120 degrees apart, in mirrored pairs, and each one carries two connecting rods, one from each bank. Heavy counterweights balance the moving mass. The shaft rides on seven main bearings, held up by a film of oil thinner than a human hair.","d":23.72,"t":[[0.12,0.2],[0.26,0.94],[1.06,1.36],[1.52,2.02],[2.2,2.56],[2.68,2.9],[2.94,3.64],[4.36,4.7],[4.76,5.12],[5.22,5.88],[5.96,6.12],[6.3,7.12],[7.2,7.52],[7.58,8.08],[8.32,8.46],[8.54,8.82],[8.94,9.34],[9.74,9.84],[9.94,10.14],[10.22,10.4],[10.52,10.9],[10.98,11.14],[11.24,11.7],[11.78,12.06],[12.44,12.64],[12.76,12.9],[12.96,13.14],[13.24,13.56],[14.2,14.42],[14.54,15.18],[15.32,15.72],[15.78,15.86],[15.92,16.22],[16.28,16.64],[17.22,17.32],[17.4,17.76],[17.88,18.16],[18.2,18.38],[18.5,18.8],[18.9,19.14],[19.22,19.76],[19.98,20.2],[20.26,20.4],[20.44,20.54],[20.58,20.7],[20.76,20.98],[21.02,21.14],[21.22,21.46],[21.68,22.02],[22.08,22.2],[22.24,22.32],[22.42,22.74],[22.88,23.2]]},"pistons":{"text":"Each piston is an aluminum cup, sealed against its bore by three thin rings. When the mixture ignites, gas pressure drives it down with several tons of force. The connecting rod swings as it passes that push to the crankshaft. At full speed, every piston stops and reverses more than two hundred times a second.","d":21.94,"t":[[0.07,0.25],[0.37,0.89],[0.95,1.03],[1.05,1.13],[1.19,1.65],[1.81,2.11],[2.49,2.73],[2.77,3.07],[3.11,3.25],[3.39,3.69],[3.77,3.97],[4.05,4.33],[4.53,4.77],[4.89,5.29],[5.89,5.97],[6.01,6.07],[6.11,6.41],[6.47,7.03],[7.39,7.59],[7.69,8.03],[8.13,8.49],[8.53,8.65],[8.69,8.97],[9.01,9.15],[9.37,9.71],[9.89,10.27],[10.31,10.45],[10.53,10.91],[11.53,11.61],[11.63,12.05],[12.13,12.35],[12.53,12.97],[13.03,13.09],[13.13,13.25],[13.31,13.65],[13.71,13.91],[13.95,14.21],[14.27,14.33],[14.37,14.45],[14.49,15.19],[15.77,15.91],[15.97,16.13],[16.23,16.59],[16.97,17.21],[17.33,17.67],[17.91,18.25],[18.33,18.41],[18.45,19.07],[19.13,19.25],[19.29,19.51],[19.59,19.81],[19.97,20.27],[20.43,20.75],[20.79,20.89],[20.97,21.41]]},"heads":{"text":"A cylinder head caps each bank, and forms the roof of its six combustion chambers. Fresh air enters through ports on the inside of the V, and burnt gas leaves on the outside. This crossflow layout keeps the gases moving in one direction, while coolant pulls heat away from the exhaust ports.","d":19.3,"t":[[0.05,0.13],[0.21,0.57],[0.67,0.87],[1.03,1.41],[1.47,1.69],[1.79,2.15],[2.37,2.57],[2.65,2.93],[2.99,3.07],[3.19,3.49],[3.57,3.63],[3.67,3.85],[3.93,4.17],[4.25,4.77],[4.83,5.35],[5.97,6.29],[6.37,6.65],[6.73,7.05],[7.11,7.35],[7.41,7.79],[7.83,7.91],[7.95,8.09],[8.17,8.57],[8.61,8.69],[8.73,8.81],[8.89,9.09],[9.37,9.55],[9.67,9.89],[9.99,10.29],[10.41,10.65],[10.69,10.75],[10.79,10.87],[10.95,11.47],[12.03,12.21],[12.27,12.81],[12.87,13.23],[13.35,13.57],[13.61,13.69],[13.75,14.13],[14.19,14.49],[14.53,14.71],[14.81,14.93],[14.99,15.53],[15.77,15.99],[16.07,16.45],[16.61,16.91],[16.97,17.13],[17.19,17.53],[17.61,17.75],[17.79,17.85],[17.87,18.23],[18.35,18.71]]},"valves":{"text":"Four valves serve every cylinder, two for intake and two for exhaust. That makes forty-eight in all. A cam pushes each valve open, and a coiled spring snaps it shut. At full speed, a valve opens, closes, and seals again in just a few thousandths of a second.","d":19.3,"t":[[0.17,0.35],[0.47,0.87],[1.01,1.25],[1.43,1.67],[1.79,2.25],[2.71,2.85],[2.93,3.05],[3.13,3.59],[3.79,4.03],[4.09,4.25],[4.33,4.43],[4.49,5.07],[5.49,5.61],[5.65,5.99],[6.05,6.61],[6.65,6.75],[6.81,7.01],[7.57,7.67],[7.75,8.01],[8.09,8.49],[8.57,8.79],[8.85,9.17],[9.27,9.61],[9.83,9.91],[9.95,10.01],[10.09,10.43],[10.51,10.89],[11.09,11.41],[11.45,11.59],[11.67,11.97],[12.53,12.67],[12.73,12.89],[13.03,13.31],[13.65,13.69],[13.75,14.07],[14.17,14.61],[14.85,15.37],[15.47,15.59],[15.77,16.07],[16.13,16.47],[16.51,16.65],[16.75,16.93],[16.97,17.11],[17.19,17.39],[17.57,18.15],[18.21,18.27],[18.31,18.37],[18.43,18.85]]},"cams":{"text":"Four camshafts run above the valves, two on each bank. Every egg-shaped lobe presses a valve open at exactly the right moment, then lets it close. The camshafts turn at half the speed of the crankshaft, because each cylinder needs two full turns to complete its four strokes: intake, compression, power, and exhaust.","d":22.36,"t":[[0.11,0.27],[0.41,1.03],[1.17,1.29],[1.33,1.63],[1.67,1.79],[1.83,2.25],[2.65,2.93],[2.99,3.15],[3.21,3.37],[3.47,3.79],[4.41,4.67],[4.81,5.31],[5.43,5.71],[5.85,6.17],[6.23,6.29],[6.33,6.63],[6.71,6.99],[7.09,7.17],[7.21,7.85],[7.89,7.97],[8.03,8.19],[8.29,8.65],[9.03,9.31],[9.37,9.55],[9.57,9.67],[9.73,10.15],[10.69,10.77],[10.83,11.41],[11.53,11.79],[11.85,12.01],[12.11,12.35],[12.39,12.49],[12.61,12.81],[12.83,12.91],[12.95,13.01],[13.07,13.71],[14.01,14.33],[14.39,14.59],[14.63,15.05],[15.11,15.43],[15.51,15.71],[15.87,16.05],[16.17,16.55],[16.59,16.67],[16.71,17.09],[17.13,17.31],[17.37,17.53],[17.67,18.07],[18.63,19.05],[19.39,20.01],[20.43,20.75],[21.07,21.15],[21.19,21.79]]},"timing":{"text":"At the front of the engine, two chains lock the camshafts to the crankshaft. Each cam sprocket has twice as many teeth as the crank sprocket, so the cams turn exactly half as fast. Tensioners keep the chains tight. If the timing slipped by even a few teeth, the pistons could strike the open valves.","d":20.35,"t":[[0.12,0.2],[0.26,0.36],[0.42,0.64],[0.68,0.76],[0.82,0.88],[0.94,1.3],[1.66,1.8],[1.94,2.34],[2.46,2.64],[2.68,2.76],[2.84,3.5],[3.54,3.62],[3.66,3.74],[3.8,4.5],[5.06,5.3],[5.38,5.58],[5.72,6.1],[6.2,6.42],[6.5,6.86],[6.92,7.02],[7.06,7.3],[7.38,7.66],[7.74,7.84],[7.88,7.96],[8.02,8.28],[8.38,8.76],[9.16,9.26],[9.3,9.38],[9.46,9.78],[9.86,10.12],[10.2,10.82],[11.0,11.26],[11.3,11.42],[11.52,11.94],[12.48,13.06],[13.18,13.34],[13.38,13.48],[13.52,13.86],[14.0,14.34],[14.88,14.96],[15.0,15.06],[15.12,15.42],[15.54,15.86],[15.9,16.1],[16.18,16.38],[16.42,16.58],[16.64,16.86],[16.98,17.32],[17.62,17.74],[17.78,18.22],[18.28,18.44],[18.56,18.86],[18.9,19.0],[19.04,19.26],[19.36,19.8]]},"covers":{"text":"Two cam covers seal the tops of the cylinder heads. Underneath, the spinning camshafts throw off a constant mist of oil. The covers keep that oil in, and keep dust and water out. Cast in a thin, lightweight alloy, and sealed by a rubber gasket, they also quiet the clatter of the valves below.","d":20.14,"t":[[0.0,0.13],[0.16,0.48],[0.56,0.97],[1.04,1.36],[1.44,1.52],[1.64,1.84],[1.88,1.92],[2.0,2.08],[2.16,2.48],[2.56,3.2],[3.44,4.32],[4.4,4.44],[4.48,4.88],[4.96,5.6],[5.68,5.92],[6.0,6.16],[6.2,6.24],[6.4,6.88],[7.04,7.28],[7.36,7.44],[7.52,8.12],[8.4,8.48],[8.56,8.96],[9.04,9.2],[9.28,9.36],[9.44,9.68],[9.84,10.24],[10.28,10.32],[10.4,10.64],[10.72,11.04],[11.12,11.2],[11.28,11.6],[11.76,12.08],[12.64,12.96],[13.04,13.12],[13.16,13.2],[13.36,13.84],[13.96,14.32],[14.4,14.96],[15.0,15.04],[15.2,15.44],[15.52,15.6],[15.64,15.68],[15.76,15.92],[16.0,16.8],[16.88,17.04],[17.2,17.36],[17.44,17.84],[17.92,18.0],[18.08,18.48],[18.52,18.56],[18.64,18.68],[18.72,19.04],[19.12,19.84]]},"ignition":{"text":"Above every cylinder sits an ignition coil, feeding a single spark plug. The coil turns twelve volts into tens of thousands, enough to jump the tiny gap at the tip of the plug. The spark arrives just before the piston reaches the top, so that pressure peaks as the piston starts back down. Only petrol, or gasoline, engines need spark plugs. Diesels ignite their fuel by compression alone.","d":27.35,"t":[[0.0,0.4],[0.48,0.72],[0.88,1.44],[1.52,1.76],[1.8,1.84],[1.92,2.4],[2.48,3.04],[3.12,3.36],[3.44,3.6],[3.68,4.0],[4.08,4.4],[4.48,5.28],[5.36,5.44],[5.6,5.76],[5.84,6.16],[6.24,6.48],[6.64,7.04],[7.12,7.44],[7.52,7.84],[7.92,8.08],[8.16,9.04],[9.16,9.44],[9.52,9.6],[9.68,9.84],[9.92,10.08],[10.28,10.48],[10.56,10.88],[10.92,10.96],[11.04,11.2],[11.28,11.36],[11.4,11.44],[11.52,11.6],[11.68,12.48],[12.56,12.64],[12.84,13.04],[13.16,13.6],[13.68,13.92],[14.08,14.24],[14.32,14.4],[14.44,14.8],[14.88,15.12],[15.2,15.36],[15.52,15.92],[16.0,16.08],[16.16,16.24],[16.32,16.72],[16.8,17.28],[17.32,17.36],[17.44,17.6],[17.73,18.0],[18.08,18.4],[18.52,18.64],[18.84,19.68],[19.88,20.08],[20.2,20.8],[20.88,20.96],[21.12,21.76],[21.84,22.32],[22.48,22.64],[22.72,23.04],[23.12,23.92],[24.0,24.48],[24.56,24.88],[25.0,25.12],[25.28,25.44],[25.52,25.6],[25.92,26.24],[26.32,27.04]]},"intake":{"text":"The intake manifold feeds the engine with air. Two throttle bodies control how much gets in. A shared chamber, called the plenum, calms the flow, and twelve separate runners carry it to the cylinders. Their length is tuned, so pressure waves inside the pipes help to push in extra air, just before the valves close.","d":21.63,"t":[[0.13,0.25],[0.33,0.69],[0.75,1.29],[1.47,1.75],[1.79,1.89],[1.97,2.31],[2.35,2.53],[2.63,2.89],[3.47,3.65],[3.79,4.11],[4.21,4.57],[4.65,5.07],[5.19,5.35],[5.39,5.59],[5.63,5.87],[5.95,6.19],[6.65,6.75],[6.81,7.13],[7.21,7.63],[7.89,8.09],[8.13,8.25],[8.29,8.71],[8.99,9.37],[9.43,9.53],[9.61,9.91],[10.31,10.47],[10.55,10.89],[11.03,11.37],[11.49,11.85],[11.99,12.25],[12.29,12.39],[12.45,12.53],[12.57,12.65],[12.71,13.31],[13.75,13.91],[14.01,14.33],[14.39,14.57],[14.65,15.07],[15.35,15.45],[15.57,15.91],[15.95,16.29],[16.35,16.75],[16.77,16.89],[16.93,17.31],[17.39,17.59],[17.65,17.77],[17.81,17.99],[18.05,18.25],[18.31,18.67],[18.79,18.97],[19.41,19.65],[19.71,20.05],[20.09,20.17],[20.21,20.51],[20.61,21.05]]},"fuel":{"text":"Two fuel rails hold gasoline under constant pressure, one for each bank. Twelve injectors, one per cylinder, open for only a few milliseconds at a time. Each one sprays a fine, cone-shaped mist into the incoming air. The engine computer adjusts every pulse, to match the speed and load of the engine.","d":21.55,"t":[[0.1,0.26],[0.42,0.66],[0.76,1.08],[1.14,1.32],[1.42,1.96],[2.04,2.2],[2.34,2.8],[2.9,3.32],[3.82,4.02],[4.14,4.24],[4.38,4.56],[4.68,5.02],[5.7,6.04],[6.14,6.82],[7.26,7.4],[7.48,7.58],[7.7,8.12],[8.58,8.82],[8.9,9.06],[9.14,9.36],[9.42,9.56],[9.64,9.82],[9.92,10.52],[10.54,10.62],[10.66,10.7],[10.78,11.12],[11.72,11.9],[11.98,12.1],[12.22,12.58],[12.64,12.8],[12.86,13.22],[13.42,14.04],[14.22,14.56],[14.62,14.8],[14.84,14.94],[14.98,15.42],[15.5,15.72],[16.18,16.32],[16.38,16.64],[16.7,17.12],[17.22,17.78],[17.86,18.12],[18.24,18.64],[18.86,18.94],[18.98,19.24],[19.28,19.38],[19.5,19.82],[19.86,19.98],[20.1,20.36],[20.4,20.48],[20.52,20.6],[20.66,21.08]]},"exhaust":{"text":"Burnt gas leaves the engine at more than 800 degrees Celsius. On each bank, six steel pipes merge into a single collector. Because the pulses arrive at even intervals, each one helps to draw the next along behind it. That steady rhythm is also what gives a V12 its smooth, rising howl.","d":21.32,"t":[[0.12,0.36],[0.48,0.84],[0.96,1.18],[1.22,1.32],[1.38,1.74],[1.78,1.92],[1.98,2.14],[2.16,2.28],[2.48,3.26],[3.32,3.66],[3.72,4.34],[4.94,5.1],[5.18,5.36],[5.46,5.76],[6.12,6.38],[6.5,6.72],[6.84,7.16],[7.3,7.64],[7.68,7.88],[7.94,8.04],[8.14,8.44],[8.54,9.04],[9.58,9.86],[9.9,10.0],[10.04,10.44],[10.48,10.8],[10.84,11.02],[11.14,11.42],[11.48,12.0],[12.4,12.6],[12.66,12.8],[12.86,13.12],[13.18,13.28],[13.32,13.52],[13.56,13.66],[13.74,14.1],[14.18,14.42],[14.46,14.86],[14.9,15.06],[15.62,15.78],[16.0,16.26],[16.34,16.66],[16.78,16.96],[17.08,17.4],[17.46,17.6],[17.64,17.8],[17.86,17.92],[17.98,18.56],[18.66,18.86],[18.98,19.5],[19.8,20.24],[20.36,20.72]]},"flywheel":{"text":"The flywheel is bolted to the back of the crankshaft, and stores energy as it spins. Its mass smooths out the pulses of the power strokes, and gives the clutch a flat surface to grip. The teeth around its rim have another job. A small electric starter motor meshes with them, to turn the engine over.","d":19.38,"t":[[0.11,0.21],[0.29,0.83],[0.93,1.11],[1.15,1.51],[1.57,1.63],[1.69,1.83],[1.87,2.07],[2.11,2.17],[2.21,2.29],[2.35,3.05],[3.19,3.29],[3.45,3.73],[3.85,4.27],[4.35,4.41],[4.45,4.57],[4.63,5.13],[5.71,5.89],[5.97,6.29],[6.51,6.91],[6.97,7.09],[7.11,7.23],[7.27,7.65],[7.71,7.77],[7.81,7.91],[7.95,8.21],[8.33,8.67],[8.93,9.03],[9.11,9.29],[9.33,9.43],[9.47,9.81],[9.87,9.99],[10.05,10.29],[10.41,10.85],[10.89,10.97],[11.05,11.35],[12.03,12.13],[12.19,12.41],[12.47,12.71],[12.75,12.95],[13.01,13.33],[13.39,13.51],[13.53,13.89],[13.99,14.25],[14.77,14.85],[14.93,15.23],[15.29,15.69],[15.83,16.17],[16.23,16.55],[16.67,17.01],[17.07,17.19],[17.25,17.51],[17.57,17.67],[17.73,17.93],[17.97,18.07],[18.11,18.41],[18.53,18.85]],"cue":15.83},"sump":{"text":"The sump closes the bottom of the engine, and holds its oil. A pump draws the oil up through a strainer, and forces it to every bearing and cam. The oil keeps metal from touching metal, and carries away heat. Then it drains back down, where baffles stop it from surging away from the pump in hard corners.","d":20.35,"t":[[0.13,0.25],[0.33,0.59],[0.71,1.15],[1.19,1.27],[1.35,1.63],[1.69,1.75],[1.81,1.87],[1.99,2.53],[2.57,2.67],[2.77,3.05],[3.09,3.27],[3.35,3.65],[4.23,4.25],[4.39,4.65],[4.75,5.09],[5.15,5.25],[5.31,5.49],[5.69,5.87],[5.93,6.09],[6.15,6.23],[6.33,6.77],[6.95,7.05],[7.21,7.57],[7.61,7.71],[7.77,7.95],[8.05,8.33],[8.45,8.83],[8.85,8.95],[9.07,9.41],[9.95,10.07],[10.15,10.33],[10.45,10.67],[10.81,11.09],[11.19,11.35],[11.39,11.69],[11.79,12.09],[12.29,12.39],[12.51,12.83],[12.91,13.21],[13.29,13.61],[14.21,14.51],[14.57,14.69],[14.73,15.05],[15.13,15.35],[15.39,15.71],[15.89,16.09],[16.13,16.59],[16.71,16.93],[16.97,17.05],[17.09,17.29],[17.37,17.73],[17.81,18.05],[18.09,18.23],[18.27,18.39],[18.45,18.77],[18.83,18.93],[18.99,19.21],[19.31,19.83]]},"filter":{"text":"The oil filter catches the dirt that would wear the engine out. Oil from the pump is forced through pleated paper, which traps tiny flecks of metal and soot. Clean oil leaves through the center, and travels on to the bearings. If the filter clogs, a small valve opens, because dirty oil is better than none.","d":20.4,"t":[[0,0.13],[0.16,0.4],[0.48,0.89],[0.96,1.44],[1.52,1.65],[1.68,2],[2.08,2.24],[2.32,2.48],[2.56,2.8],[2.84,2.88],[2.96,3.28],[3.36,4.04],[4.32,4.48],[4.56,4.72],[4.76,4.8],[4.88,5.2],[5.28,5.44],[5.52,5.92],[6.04,6.16],[6.24,6.64],[6.72,7.36],[7.44,7.6],[7.68,8],[8.08,8.4],[8.56,8.8],[8.88,8.96],[9.04,9.36],[9.44,9.52],[9.68,10.28],[10.56,10.88],[10.96,11.28],[11.36,11.6],[11.68,11.84],[11.88,11.92],[12.08,12.56],[12.64,12.72],[12.8,13.12],[13.2,13.28],[13.36,13.44],[13.48,13.52],[13.6,14.4],[14.64,14.72],[14.8,14.88],[15.04,15.2],[15.28,16],[16.08,16.16],[16.32,16.48],[16.64,16.96],[17.04,17.6],[17.76,17.92],[18.08,18.4],[18.48,18.72],[18.8,18.96],[19.08,19.2],[19.28,19.36],[19.44,20.08]],"cue":16.64},"pump":{"text":"The water pump keeps the engine from overheating. Driven by a belt from the crankshaft, its spinning impeller pushes coolant through the passages in the block and heads. The coolant soaks up heat, then flows to the radiator, where moving air carries that heat away. Without it, the metal would overheat within minutes.","d":20.56,"t":[[0,0.16],[0.28,0.4],[0.56,0.8],[0.88,1.12],[1.2,1.28],[1.36,1.68],[1.76,1.92],[2,3],[3.28,3.6],[3.68,3.76],[3.84,3.92],[4.08,4.24],[4.32,4.4],[4.44,4.48],[4.56,5.6],[5.72,5.84],[5.92,6.24],[6.36,6.8],[6.88,7.28],[7.4,7.76],[7.88,8],[8.08,8.16],[8.28,8.72],[8.76,8.8],[8.88,8.96],[9.04,9.36],[9.44,9.52],[9.6,10.28],[10.56,10.72],[10.84,11.2],[11.28,11.52],[11.6,11.68],[11.76,12.4],[12.56,12.72],[12.8,13.12],[13.16,13.2],[13.28,13.32],[13.36,14.24],[14.36,14.48],[14.64,14.8],[14.88,15.12],[15.2,15.6],[15.68,15.76],[15.84,16],[16.08,16.88],[17.08,17.28],[17.32,17.68],[17.76,17.84],[17.96,18.08],[18.2,18.32],[18.4,18.96],[19.16,19.36],[19.44,20.24]]},"alternator":{"text":"The alternator turns some of the engine's motion into electricity. A belt spins a magnet inside coils of copper wire, and that produces current. It powers the ignition, the injectors, and the engine computer, and keeps the battery charged. The battery starts the engine, but the alternator keeps it running.","d":20.14,"t":[[0,0.16],[0.24,0.8],[0.88,1.28],[1.36,1.44],[1.52,1.6],[1.64,1.68],[1.76,2.24],[2.48,2.72],[2.8,3.04],[3.28,3.84],[4.32,4.4],[4.48,4.8],[4.88,5.12],[5.2,5.28],[5.36,5.76],[5.84,6.24],[6.32,6.72],[6.76,6.8],[6.88,7.2],[7.28,7.84],[7.96,8.08],[8.16,8.4],[8.48,8.96],[9.04,9.52],[9.92,10],[10.08,10.4],[10.44,10.48],[10.56,11.28],[11.36,11.44],[11.68,12.32],[12.44,12.56],[12.6,12.64],[12.72,13.04],[13.12,13.84],[13.92,14.16],[14.24,14.48],[14.52,14.56],[14.64,14.96],[15.04,15.8],[16,16.08],[16.28,16.48],[16.56,16.96],[17,17.04],[17.12,17.68],[17.76,17.84],[17.92,18],[18.08,18.64],[18.72,18.96],[19.04,19.12],[19.2,19.84]]}}</script>
 
-<script type="module">
+<script type="module" onerror="document.getElementById('loadMsg').textContent='Could not load the 3D engine. Check your connection and reload.'">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -165,7 +166,7 @@ const soft=(g,a=.62)=>{for(const k of ['uv','uv1','normal'])g.deleteAttribute(k)
 const circ=(x,y,r,n=32)=>{const p=new THREE.Path();for(let i=0;i<n;i++){const a=i/n*2*PI;p[i?'lineTo':'moveTo'](x+r*cos(a),y+r*sin(a))}p.closePath();return p};
 const poly=(pts,holes=[])=>{const s=new THREE.Shape(pts.map(p=>new THREE.Vector2(...p)));s.holes=holes;return s};
 const rrect=(x0,y0,x1,y1,r,holes=[])=>{const p=[];for(const [cx,cy,a] of [[x1-r,y0+r,-90],[x1-r,y1-r,0],[x0+r,y1-r,90],[x0+r,y0+r,180]])for(let i=0;i<=5;i++){const t=(a+i*18)*RAD;p.push([cx+r*cos(t),cy+r*sin(t)])}return poly(p,holes)};
-const ext=(s,d,b=.015,seg=12)=>new THREE.ExtrudeGeometry(s,{depth:d-2*b,bevelEnabled:b>0,bevelSize:b,bevelThickness:b,bevelOffset:-b,bevelSegments:2,curveSegments:seg}).translate(0,0,b);
+const ext=(s,d,b=.015,seg=12)=>new THREE.ExtrudeGeometry(s,{depth:d-2*b,bevelEnabled:b>0,bevelSize:b,bevelThickness:b,bevelOffset:-b,bevelSegments:1,curveSegments:seg}).translate(0,0,b);
 const TOX=basis([0,0,1],[0,1,0],[1,0,0]),TOY=basis([1,0,0],[0,0,1],[0,1,0]);
 const prism=(s,len,b,seg)=>soft(xf(ext(s,len,b,seg).translate(0,0,-len/2),TOX)); // shape (z,y), extruded along X, centred
 const plate=(s,d,b,seg)=>soft(xf(ext(s,d,b,seg),TOY));                            // shape (x,outward), rising along Y
@@ -173,7 +174,7 @@ const panel=(s,d,b,seg)=>soft(ext(s,d,b,seg));                                  
 const lathe=(p,seg=48,a)=>soft(new THREE.LatheGeometry(p.map(q=>new THREE.Vector2(max(q[0],1e-5),q[1])),seg),a);
 const cyl=(r,h,c=.012,seg=32)=>lathe([[0,0],[r-c,0],[r,c],[r,h-c],[r-c,h],[0,h]],seg);
 const ring=(ro,ri,h,c=.008,seg=48)=>lathe([[ri,0],[ro-c,0],[ro,c],[ro,h-c],[ro-c,h],[ri,h],[ri,0]],seg);
-const box=(w,h,d,r=.02)=>soft(new RoundedBoxGeometry(w,h,d,2,min(r,w/2.01,h/2.01,d/2.01)));
+const box=(w,h,d,r=.02)=>{const g=new RoundedBoxGeometry(w,h,d,2,min(r,w/2.01,h/2.01,d/2.01));for(const k of ['uv','uv1'])g.deleteAttribute(k);return g.index?g.toNonIndexed():g};
 const spline=(pts,t=.5)=>new THREE.CatmullRomCurve3(pts.map(p=>p.isVector3?p:V(...p)),false,'centripetal',t);
 const tube=(c,r,n=60,m=20)=>new THREE.TubeGeometry(c,n,r,m,false);
 const along=(p,q)=>{const d=q.clone().sub(p);return new THREE.Matrix4().compose(p,new THREE.Quaternion().setFromUnitVectors(V(0,1,0),d.normalize()),V(1,1,1))};
@@ -197,15 +198,16 @@ function dress(m,p,o){
   const u={dT:{value:detailTex},uStr:{value:V(...(o.str||[2,2,2]))},uBump:{value:o.bump||0},uRgh:{value:o.vary??.18},uDirt:{value:o.dirt??.12},uTurn:{value:o.turn||0},uFade:p.fade,uHover:p.hover,uWave:p.wave,uTime:clock,uHeat:o.heat?p.heat:{value:0}};
   m.onBeforeCompile=s=>{
     Object.assign(s.uniforms,u);
-    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vOP,vON,vWP;').replace('#include <begin_vertex>',`#include <begin_vertex>
-      vOP=position;vON=normal;vec4 wp=vec4(position,1.);
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vOP,vON,vWP;varying mat3 vNM;').replace('#include <begin_vertex>',`#include <begin_vertex>
+      vOP=position;vON=normal;vec4 wp=vec4(position,1.);mat3 vInstM=mat3(1.);
       #ifdef USE_INSTANCING
        wp=instanceMatrix*wp;
+       vInstM=mat3(normalize(instanceMatrix[0].xyz),normalize(instanceMatrix[1].xyz),normalize(instanceMatrix[2].xyz));
       #endif
-      vWP=(modelMatrix*wp).xyz;`);
+      vNM=normalMatrix*vInstM;vWP=(modelMatrix*wp).xyz;`);
     s.fragmentShader=s.fragmentShader
      .replace('#include <common>',`#include <common>
-      varying vec3 vOP,vON,vWP;uniform mat3 normalMatrix;uniform sampler2D dT;uniform vec3 uStr,uWave;uniform float uBump,uRgh,uDirt,uTurn,uFade,uHover,uTime,uHeat;`)
+      varying vec3 vOP,vON,vWP;varying mat3 vNM;uniform sampler2D dT;uniform vec3 uStr,uWave;uniform float uBump,uRgh,uDirt,uTurn,uFade,uHover,uTime,uHeat;`)
      .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
       if(uFade<.999){float ign=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));if(ign>=uFade)discard;}
       vec3 dw=pow(abs(normalize(vON)),vec3(5.));dw/=dw.x+dw.y+dw.z;
@@ -219,12 +221,18 @@ function dress(m,p,o){
        if(uTurn>0.){float rr=length(vOP.yz)+1e-4;dn=vec3(0.,vOP.yz/rr)*(texture2D(dT,vec2(rr*uTurn,.31)).r-.5);}
        else{vec2 a=texture2D(dT,dp.yz).rg-.5,b=texture2D(dT,dp.xz).rg-.5,c=texture2D(dT,dp.xy).rg-.5;
         dn=vec3(0.,a)*dw.x+vec3(b.x,0.,b.y)*dw.y+vec3(c,0.)*dw.z;}
-       normal=normalize(normal+normalMatrix*dn*uBump);}`)
+       normal=normalize(normal+vNM*dn*uBump);}`)
      .replace('#include <lights_physical_fragment>',`#include <lights_physical_fragment>
       #ifdef USE_ANISOTROPY
-       vec3 aT=uTurn>0.?normalize(vec3(0.,-vOP.z,vOP.y)+1e-5):vec3(1.,0.,0.);
-       aT=normalMatrix*aT;aT=normalize(aT-normal*dot(aT,normal)+1e-4);
-       material.anisotropyT=aT;material.anisotropyB=cross(normal,aT);
+       {vec3 n0=normalize(vON);float ax=abs(n0.x);
+        vec3 aT=uTurn>0.?vec3(0.,-vOP.z,vOP.y):(ax>.9?vec3(0.,1.,0.):vec3(1.,0.,0.));
+        float al=length(aT);
+        aT=al>1e-5?vNM*(aT/al):vec3(1.,0.,0.);
+        aT-=normal*dot(aT,normal);
+        float tl=length(aT);
+        if(tl>1e-4){material.anisotropyT=aT/tl;material.anisotropyB=cross(normal,material.anisotropyT);}
+        else{material.anisotropy=0.;}
+        material.anisotropy*=uTurn>0.?smoothstep(0.,.03,al):smoothstep(0.,.1,abs(ax-.9));}
       #endif`)
      .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
       totalEmissiveRadiance+=uHeat*vec3(1.,.16,.02)*pow(smoothstep(.55,1.9,vOP.y),2.)*.9;`)
@@ -269,7 +277,8 @@ let renderer;
 try{renderer=new THREE.WebGLRenderer({canvas:$('gl'),antialias:false,powerPreference:'high-performance'})}
 catch(e){$('loadMsg').textContent='This page needs WebGL 2. Turn on hardware acceleration in your browser, then reload.';throw e}
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
+$('gl').addEventListener('webglcontextlost',e=>{e.preventDefault();$('loadMsg').textContent='Graphics context was lost. Reload the page to restore the 3D view.';$('load').classList.remove('gone')});
 const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(28,1,.5,140);
 const engine=new THREE.Group();scene.add(engine);
 
@@ -378,7 +387,7 @@ const I4=new THREE.Matrix4(),dirU=s=>V(0,cos(B),s*sin(B));
   const bigO=poly([...Array.from({length:25},(_,i)=>[.335*cos((-20+i*220/24)*RAD),.335*sin((-20+i*220/24)*RAD)]),[-.36,-.1],[-.36,-.2],[-.27,-.24],...Array.from({length:9},(_,i)=>[.33*cos((232+i*9.5)*RAD),.33*sin((232+i*9.5)*RAD)]),[.27,-.24],[.36,-.2],[.36,-.1]],[circ(0,0,.256,48)]);
   const rod=mergeGeometries([xf(ring(.152,.096,.2,.012,44),mul(mt(-.1,0,0),AX)),xf(prism(bigO,.225,.016),mt(0,-L,0)),
     prism(poly([[-.075,-.11],[.075,-.11],[.17,-L+.26],[-.17,-L+.26]]),.07,.01),
-    ...[-1,1].map(k=>prism(poly([[k*.085,-.1],[k*.125,-.12],[k*.225,-L+.24],[k*.14,-L+.24]].sort(()=>0)),.17,.014))]);
+    ...[-1,1].map(k=>prism(poly([[k*.085,-.1],[k*.125,-.12],[k*.225,-L+.24],[k*.14,-L+.24]]),.17,.014))]);
   const shell=mergeGeometries([xf(ring(.257,.25,.215,.002,48),mul(mt(-.1075,-L,0),AX)),xf(ring(.098,.093,.202,.002,40),mul(mt(-.101,0,0),AX))]);
   const rb=mergeGeometries([-1,1].flatMap(k=>[xf(cyl(.047,.1,.012,12),mt(0,-L-.31,k*.305)),xf(cyl(.034,.34,.006,14),mt(0,-L-.22,k*.305))]));
   const split=xf(box(.227,.006,.74,.002),mt(0,-L-.012,0));
@@ -464,9 +473,9 @@ const walk=(path,d)=>{d=((d%path.len)+path.len)%path.len;let a=0,b=path.length-1
     p.chains.push({X,N,pitch,at,rc:pitch*20/2/PI,O:inst(p,g,outer,'steel',N/2),I:inst(p,g,inner,'black',N/2)});
     path.cs.forEach((c,i)=>{const n=i?40:20,h=new THREE.Group();h.position.set(X,c.y,c.z);g.add(h);const b=bag(p,h);
       const holes=i?[0,1,2,3,4,5].map(k=>circ(.255*sin(k*PI/3),.255*cos(k*PI/3),.068,24)):[];
-      b.add(prism(gear(n,c.r-.026,c.r+.022,holes),.034,.005),i?'steel':'steel');
+      b.add(prism(gear(n,c.r-.026,c.r+.022,holes),.034,.005),'steel');
       if(i){b.add(cyl(.165,.07,.012,48),'turned',mul(mt(-.05,0,0),AX)).add(ring(.4,.36,.045,.006,64),'black',mul(mt(-.0225,0,0),AX));bolts(b,I4,[0,1,2].map(k=>[-.05,.105*cos(k*2.094),.105*sin(k*2.094)]),[-1,0,0],.03);b.add(cyl(.05,.03,.008,6),'steel',mul(mt(-.08,0,0),AX))}
-      else b.add(ring(.165,.199>.165?.12:.12,.06,.008,48),'steel',mul(mt(-.03,0,0),AX));
+      else b.add(ring(.165,.12,.06,.008,48),'steel',mul(mt(-.03,0,0),AX));
       b.done();
       // line a tooth gap up with a chain roller
       let d0=0;for(const q of path)if(q.c===c){d0=q.s;break}
@@ -492,7 +501,7 @@ const walk=(path,d)=>{d=((d%path.len)+path.len)%path.len;let a=0,b=path.length-1
 { const p=part('covers','Cam covers',.1,{az:-36,el:26,at:[0,3.35,0],d:15.4},[],['cams']);p.rate=120;
   const line=(r,v,e)=>[[-CO-r,3.25],...Array.from({length:15},(_,i)=>{const a=(180-i*9)*RAD;return[-CO+r*cos(a),3.45+r*sin(a)]}),[-.17,v],[.17,v],...Array.from({length:15},(_,i)=>{const a=(126-i*9)*RAD;return[CO+r*cos(a),3.45+r*sin(a)]}),[CO+r,3.25]];
   const out=line(.361,3.66),inn=line(.314,3.612);
-  const shell=prism(poly([...out,...inn.reverse()].reverse()),6.42,.006),end=prism(poly([...out].reverse()),.06,.02);
+  const shell=prism(poly([...out,...inn.reverse()].reverse()),6.32,.006),end=prism(poly([...out].reverse()),.06,.02);
   const flange=plate(rrect(-3.27,-.89,3.27,.89,.1,[rrect(-3.12,-.79,3.12,.79,.06)]),.055,.012),gasket=plate(rrect(-3.26,-.88,3.26,.88,.1,[rrect(-3.13,-.8,3.13,.8,.06)]),.026,0);
   p.lifts=[];
   for(const s of [1,-1]){const M=bankM(s),g=mover(p,dirU(s).multiplyScalar(4.15)),h=new THREE.Group();g.add(h);p.lifts.push([h,s]);const b=bag(p,h);
@@ -503,7 +512,7 @@ const walk=(path,d)=>{d=((d%path.len)+path.len)%path.len;let a=0,b=path.length-1
     for(const x of xs)b.add(ring(.2,.135,.03,.008,40),'mach',mul(M,mt(x,3.65,0)));
     if(s>0){const c=mul(M,mt(-2.95,3.78,CO));b.add(cyl(.17,.06,.01,40),'mach',c).add(plate(gear(26,.15,.162),.11,.012),'plastic',mul(c,mt(0,.05,0))).add(box(.2,.05,.05,.02),'plastic',mul(c,mt(0,.175,0)))}
     b.done()}
-  p.update=(t)=>{const k=p.on?smooth(0,2.2,t)*(1-smooth(14.5,17,t))*1.05:0;for(const [h,s] of p.lifts){p.lift=(p.lift??0)+(k-(p.lift??0))*.06;h.position.copy(dirU(s)).multiplyScalar(p.lift)}};
+  p.update=(t,dt)=>{const k=p.on?smooth(0,2.2,t)*(1-smooth(14.5,17,t))*1.05:0;p.lift=(p.lift??0)+(k-(p.lift??0))*(1-Math.exp(-dt*4));for(const [h,s] of p.lifts)h.position.copy(dirU(s)).multiplyScalar(p.lift)};
 }
 
 /* ───────── Coils and spark plugs ───────── */
@@ -534,13 +543,13 @@ const runnerPts=(s,x)=>{const X=x+s*OFF;return[[X,2.639,.669*s],[X,2.82,.5*s],[X
       b.add(soft(tube(seg,.186,14,30),.8),'rubber');
       for(const t of [t0+.02,t1-.02])b.add(ring(.194,.18,.035,.004,36),'steel',mul(along(c.getPointAt(t),c.getPointAt(t+.01)),mt(0,-.017,0)));
       b.add(ring(.215,.15,.07,.015,40),'mach',along(c.getPointAt(.93),c.getPointAt(.95)))}}
-  for(const z of [-.31,.31]){const M=mul(mt(-3.72,4.44,z),AX);
-    b.add(lathe([[.235,.86],[.29,.86],[.3,.84],[.3,.52],[.275,.5],[.275,.2],[.3,.17],[.36,.08],[.375,.03],[.36,.005],[.33,.012],[.27,.09],[.235,.2],[.235,.86]],64,.7),'turned',M)
-     .add(ring(.33,.24,.06,.012,56),'mach',mul(M,mt(0,.7,0))).add(cyl(.02,.72,.004,16),'steel',mt(-3.32,4.44-.36,z)).add(cyl(.05,.05,.01,24),'black',mt(-3.32,4.75,z))}
+  for(const z of [-.31,.31]){const M=mul(mt(-3.72,4.44,z),AX),th=new THREE.Group();th.position.set(-3.72,4.44,z);p.movers[0].g.add(th);
+    bag(p,th).add(lathe([[.235,.86],[.29,.86],[.3,.84],[.3,.52],[.275,.5],[.275,.2],[.3,.17],[.36,.08],[.375,.03],[.36,.005],[.33,.012],[.27,.09],[.235,.2],[.235,.86]],64,.7),'turned',AX).done();
+    b.add(ring(.33,.24,.06,.012,56),'mach',mul(M,mt(0,.7,0))).add(cyl(.02,.72,.004,16),'steel',mt(-3.32,4.44-.36,z)).add(cyl(.05,.05,.01,24),'black',mt(-3.32,4.75,z))}
   b.add(box(.2,.34,1.24,.06),'cast',mt(-2.98,4.44,0)).add(box(.24,.2,.26,.04),'plastic',mt(-3.32,4.88,0)).add(cyl(.03,.62,.004,16),'steel',mul(mt(-3.32,4.8,-.31),mt(0,0,0,PI/2)));
   b.done();
   p.flaps=[-.31,.31].map(z=>{const h=new THREE.Group();h.position.set(-3.32,4.44,z);p.movers[0].g.add(h);const q=bag(p,h);q.add(cyl(.232,.012,.003,48),'brass',mt(0,0,0,0,0,-PI/2).multiply(mt(0,-.006,0)));q.done();return h});
-  p.update=t=>{const o=p.on?.18+1.2*smooth(.5,3.5,t)*(.72+.28*sin(t*1.1)):.18;p.open=(p.open??.18)+(o-(p.open??.18))*.08;for(const h of p.flaps)h.rotation.y=p.open};
+  p.update=(t,dt)=>{const o=p.on?.18+1.2*smooth(.5,3.5,t)*(.72+.28*sin(t*1.1)):.18;p.open=(p.open??.18)+(o-(p.open??.18))*(1-Math.exp(-dt*5));for(const h of p.flaps)h.rotation.y=p.open};
 }
 
 /* ───────── Fuel rails and injectors ───────── */
@@ -593,16 +602,16 @@ const pipePts=(s,i)=>{const X=xs[i]+s*OFF,row=i>>1,col=i&1,y=.3+row*.335,z=col?2
   q.add(prism(gear(11,.088,.158),.13,.008),'steel').add(cyl(.045,.42,.006,24),'journal',mul(mt(-.26,0,0),AX));q.done();
   p.update=(t,dt)=>{p.spin.rotation.x=deg*RAD;
     const cue=p.cue??1e9,on=p.on&&t>cue&&t<cue+6.5;p.x=(p.x??0)+((on?1:0)-(p.x??0))*min(1,dt*7);p.pin.position.x=mix(3.3,3.49,p.x);
-    p.a=(p.a??0)-dt*RAD*p.now*(118/11)*p.x;p.pin.rotation.x=p.x>.5?-(deg*RAD)*118/11+PI/11:p.a};
+    const meshA=-(deg*RAD)*118/11+PI/11;p.a=p.x>.5?meshA:(p.a??meshA)-dt*RAD*p.now*(118/11)*p.x;p.pin.rotation.x=p.a};
 }
 
 /* ───────── Oil sump and pump ───────── */
 { const p=part('sump','Oil sump and pump',.86,{az:-34,el:36,at:[0,-.95,0],d:14.6},['crank']);p.rate=110;
   const b=bag(p,mover(p,V(0,-2.9,0)));
   const U=[[-1.32,-.835],[-1.32,-.93],[-1.12,-.95],[-1.06,-1.5],[-.92,-1.74],[-.78,-1.8],[.78,-1.8],[.92,-1.74],[1.06,-1.5],[1.12,-.95],[1.32,-.93],[1.32,-.835]],Ui=[[1.04,-.835],[1,-1.48],[.88,-1.68],[.76,-1.73],[-.76,-1.73],[-.88,-1.68],[-1,-1.48],[-1.04,-.835]];
-  b.add(prism(poly([...U,...Ui]),6.66,.014),'cast');
+  b.add(prism(poly([...U,...Ui]),6.51,.014),'cast');
   for(const e of [-1,1])b.add(prism(poly(U),.09,.018),'cast',mt(e*3.3,0,0));
-  b.add(plate(rrect(-3.33,-1.31,3.33,1.31,.06,[rrect(-3.22,-1.04,3.22,1.04,.05)]),.008,0),'mach',mt(0,-.836,0));
+  b.add(plate(rrect(-3.33,-1.31,3.33,1.31,.06,[rrect(-3.22,-1.04,3.22,1.04,.05)]),.008,0),'mach',mt(0,-.834,0));
   for(let k=-6;k<=6;k++)b.add(box(6.2,.1,.035,.012),'cast',mt(0,-1.83,k*.12));
   for(const z of [-1,1])for(const y of [-1.12,-1.28,-1.44])b.add(box(6.0,.035,.09,.012),'cast',mt(0,y,z*(1.1+(y+1.12)*.1)));
   bolts(b,I4,xm.flatMap(x=>[-1.24,1.24].map(z=>[x*1.04,-.93,z])),[0,-1,0],.045);
@@ -766,10 +775,10 @@ const setGhost=(p,on)=>{if(p.ghost===on)return;p.ghost=on;for(const m of p.meshe
 const composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:4}));
 composer.addPass(new RenderPass(scene,camera));
 const ao=new GTAOPass(scene,camera,4,4);ao.updateGtaoMaterial({radius:.42,distanceExponent:1.4,thickness:1.2,scale:1.35,samples:16,distanceFallOff:1,screenSpaceRadius:false});ao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:6,radiusExponent:1.5,rings:2,samples:12});
-ao.overrideVisibility=function(){const c=this._visibilityCache;scene.traverse(o=>{c.set(o,o.visible);if(o.isPoints||o.isSprite||o.userData.fx)o.visible=false});this.bg=scene.background;scene.background=null}; // a background texture would be drawn as a quad here
+ao.overrideVisibility=function(){const c=this._visibilityCache;scene.traverse(o=>{c.set(o,o.visible);if(o.isPoints||o.isSprite||o.userData.fx||o.userData.part?.fade.value<.99)o.visible=false});this.bg=scene.background;scene.background=null}; // a background texture would be drawn as a quad here
 const showAll=ao.restoreVisibility;ao.restoreVisibility=function(){showAll.call(this);scene.background=this.bg};
 composer.addPass(ao);
-const bloom=new UnrealBloomPass(new THREE.Vector2(4,4),.16,.5,1.05);composer.addPass(bloom);composer.addPass(new OutputPass());
+const bloom=new UnrealBloomPass(new THREE.Vector2(4,4),.13,.5,1.65);composer.addPass(bloom);composer.addPass(new OutputPass());
 
 /* ───────── Interface state ───────── */
 const N=JSON.parse($('narration').textContent),voice=$('voice'),slider=$('explode');
@@ -829,7 +838,9 @@ const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let hot=null,down=null,m
 function pick(x,y){ndc.set(x/innerWidth*2-1,1-y/innerHeight*2);ray.setFromCamera(ndc,camera);
   let best=null,d=1e9;for(const p of parts){const h=ray.intersectObjects(p.hits?[...p.meshes,...p.hits]:p.meshes,false)[0];if(h&&h.distance<d){d=h.distance;best=p.of??p}}return best}
 function hover(p){if(hot===p)return;hot=p;$('gl').classList.toggle('hot',!!p);$('tip').style.opacity=p&&mouse?1:0;if(p)$('tip').textContent=p.name;for(const b of $('parts').children)b.classList.toggle('on',b.dataset.id===p?.id)}
-$('gl').addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];hover(null)});
+$('gl').addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];hover(null);document.body.classList.add('drag');getSelection()?.removeAllRanges()});
+addEventListener('pointerup',()=>document.body.classList.remove('drag'));
+addEventListener('pointercancel',()=>document.body.classList.remove('drag'));
 $('gl').addEventListener('pointerup',e=>{if(down&&hypot(e.clientX-down[0],e.clientY-down[1])<6&&!S.talk){const p=pick(e.clientX,e.clientY);if(p)focus(p.id)}down=null});
 $('gl').addEventListener('pointermove',e=>{if(!e.buttons&&e.pointerType==='mouse'){mouse=[e.clientX,e.clientY];mouse.fresh=true}});
 $('gl').addEventListener('pointerleave',()=>{mouse=null;hover(null)});
@@ -837,12 +848,12 @@ $('gl').addEventListener('pointerleave',()=>{mouse=null;hover(null)});
 /* ───────── Frame loop ───────── */
 function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(w,h);ptH.value=h*renderer.getPixelRatio()/(2*Math.tan(14*RAD));camera.aspect=w/h;camera.updateProjectionMatrix()}
 renderer.setPixelRatio(min(devicePixelRatio,2));resize();
-let lastK=1;addEventListener('resize',()=>{resize();const k=room(S.ease).k;if(!tween)camera.position.sub(controls.target).multiplyScalar(k/lastK).add(controls.target)});
+let lastK=1;addEventListener('resize',()=>{resize();const k=room(S.ease).k;if(!tween)camera.position.sub(controls.target).multiplyScalar(k/lastK).add(controls.target);lastK=k});
 const DUR=.42;let last=performance.now(),age=0,slow=0,frames=0,speed=0,looked=0;
 function frame(now){
   const raw=(now-last)/1000,dt=min(.1,raw);last=now;age+=dt;
   // drop ambient occlusion, then resolution, on machines that cannot keep up
-  if(age>2&&document.visibilityState==='visible'){slow=slow*.95+min(raw,.25)*.05;frames+=min(raw,.25);if(frames>1.5&&slow>.036){frames=0;slow=.016;if(ao.enabled)ao.enabled=false;else if(renderer.getPixelRatio()>.8){renderer.setPixelRatio(renderer.getPixelRatio()*.75);resize()}}}
+  if(age>2&&document.visibilityState==='visible'&&raw<.2){slow=slow*.95+raw*.05;frames+=raw;if(frames>1.5&&slow>.036){frames=0;slow=.016;if(ao.enabled)ao.enabled=false;else if(renderer.getPixelRatio()>.8){renderer.setPixelRatio(renderer.getPixelRatio()*.75);resize()}}}
   if(S.auto&&age>2.4){S.auto=false;S.goal=1}
   if(S.talk==='overview'&&!voice.paused&&S.goal<1&&voice.currentTime>N.overview.cue)S.goal=1;
   if(S.explode!==S.goal){const d=S.goal-S.explode,st=dt/(calm?.01:4.6);S.explode=abs(d)<=st?S.goal:S.explode+Math.sign(d)*st}
@@ -878,7 +889,7 @@ function frame(now){
   else if(!f){const e=smooth(0,1,S.explode),o=smooth(0,1,shown);if(e!==o){const r=homeD(e)/homeD(o);camera.position.sub(controls.target).multiplyScalar(r);controls.target.add(homeAt(e)).sub(homeAt(o));camera.position.add(controls.target)}shown=S.explode}
   const R0=room(S.ease);lastK=R0.k;const sx=!small()?(!$('panel').hidden?215:-70):0,sy=small()?(!$('panel').hidden?.24*R0.h:.05*R0.h):0;offs.x+=(sx-offs.x)*(1-Math.exp(-dt*4));offs.y+=(sy-offs.y)*(1-Math.exp(-dt*4));camera.setViewOffset(R0.w,R0.h,offs.x,offs.y,R0.w,R0.h);
   controls.update(dt);
-  if(mouse?.fresh&&!S.talk&&!down&&now-looked>60){looked=now;mouse.fresh=false;hover(pick(...mouse));$('tip').style.transform=`translate(${min(mouse[0]+16,innerWidth-230)}px,${mouse[1]+18}px)`}
+  if(mouse?.fresh&&!S.talk&&!down&&now-looked>60){looked=now;mouse.fresh=false;hover(pick(...mouse));$('tip').style.transform=`translate(${min(mouse[0]+16,innerWidth-230)}px,${min(mouse[1]+18,innerHeight-48)}px)`}
   sync();composer.render(dt);requestAnimationFrame(frame)}
 for(const i of ['flywheel','filter'])byId[i].cue=N[i]?.cue;
 Object.assign(window,{__v12:{S,parts,byId,pick,focus,back,voice,camera,controls,renderer,composer,ao,N,THREE,get said(){return said}}});
