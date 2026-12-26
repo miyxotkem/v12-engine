@@ -98,3 +98,7 @@ Found a bug or have a suggestion? [Open an issue](https://github.com/miyxotkem/v
 - [Three.js](https://threejs.org/) for the 3D graphics
 - [ElevenLabs](https://elevenlabs.io/) for the narration voice
 - [Instrument Sans](https://fonts.google.com/specimen/Instrument+Sans) for the lettering
+
+## License
+
+[MIT](LICENSE)
